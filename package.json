@@ -1,0 +1,31 @@
+{
+  "name": "clean-your-platform",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Feed cleaner for X, Bilibili, Discord, Reddit, YouTube, TikTok — Chrome / Edge extension",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/dom.mjs && node tests/engine.mjs && node tests/manifest.mjs",
+    "check": "node tests/manifest.mjs",
+    "icons": "python3 tools/make-icons.py",
+    "zip": "bash tools/package.sh"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "content-filter",
+    "feed-cleaner",
+    "byok",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feigweb/clean-your-platform.git"
+  }
+}

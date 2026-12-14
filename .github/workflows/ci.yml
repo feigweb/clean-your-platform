@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Package extension
+        if: matrix.node == 22
+        run: npm run zip
+      - name: Upload zip
+        if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-your-platform-zip
+          path: dist/*.zip
+          if-no-files-found: error

@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建与打包产物
+dist/
+build/
+DerivedData/
+*.zip
+
+# 本地预览与临时文件
+.preview/
+*.log
+.env
+.env.*
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

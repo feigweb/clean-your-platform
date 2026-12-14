@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Clean Your Platform</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="popup">
+    <header class="hd">
+      <div class="hd__brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="hd__name">Clean Your Platform</span>
+      </div>
+      <label class="sw" title="总开关">
+        <input type="checkbox" id="master" aria-label="总开关" />
+        <i></i>
+      </label>
+    </header>
+
+    <main class="body">
+      <section class="site">
+        <div class="site__top">
+          <h1 class="site__name" id="siteName">读取中</h1>
+          <span class="site__state" id="siteState"><span class="dot"></span><span>读取中</span></span>
+        </div>
+        <div class="site__host" id="siteHost"></div>
+      </section>
+
+      <section class="block">
+        <div class="row-head">
+          <span class="row-head__label">判定档位</span>
+          <div class="seg" id="levelSeg" role="group" aria-label="判定档位">
+            <button type="button" data-level="small" title="只认确凿词，误伤最少">小</button>
+            <button type="button" data-level="medium" title="平衡">中</button>
+            <button type="button" data-level="large" title="覆盖更广，误伤更多">大</button>
+          </div>
+        </div>
+
+        <div class="stats" id="pageStats">
+          <div class="stat">
+            <div class="stat__num" id="statHidden">0</div>
+            <div class="stat__lbl">本页</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" id="statToday">0</div>
+            <div class="stat__lbl">今日</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" id="statTotal">0</div>
+            <div class="stat__lbl">累计</div>
+          </div>
+        </div>
+
+        <div class="row" id="pageActions">
+          <button class="btn btn--primary" id="rescan" type="button">重新扫描</button>
+          <button class="btn" id="reveal" type="button">恢复本页</button>
+        </div>
+
+        <p class="notice hidden" id="llmNotice"></p>
+
+        <div class="notice hidden" id="genericBox">
+          <p class="notice__text">这个站点不在内置名单里。授权后可以用通用规则处理。</p>
+          <button class="btn btn--primary" id="enableGeneric" type="button">为此站点启用</button>
+        </div>
+      </section>
+
+      <details class="rules" id="rulesBox">
+        <summary class="rules__sum">
+          <span class="row-head__label">本站规则</span>
+          <span class="rules__count" id="ruleCount"></span>
+          <span class="rules__chev" aria-hidden="true"></span>
+        </summary>
+        <div id="quickToggles"></div>
+        <div class="site-toggle-row">
+          <div class="field__text">
+            <div class="field__label">在此站点启用</div>
+            <div class="field__hint" id="siteToggleHint">关闭后本站不做任何处理</div>
+          </div>
+          <label class="sw">
+            <input type="checkbox" id="siteEnabled" aria-label="在此站点启用" />
+            <i></i>
+          </label>
+        </div>
+      </details>
+
+      <section class="llm-row">
+        <div class="field__text">
+          <div class="field__label">模型识别</div>
+          <div class="llm-status">
+            <span class="dot" id="llmDot"></span>
+            <span class="field__hint" id="llmHint">未启用 · 只用内置规则</span>
+          </div>
+        </div>
+        <button class="btn btn--ghost" id="openLlm" type="button">去设置</button>
+      </section>
+    </main>
+
+    <footer class="ft">
+      <button class="btn btn--ghost" id="openOptions" type="button">全部设置</button>
+      <a class="btn btn--ghost" href="options.html#log" id="openLog">拦截日志</a>
+      <span class="ver" id="ver"></span>
+    </footer>
+
+    <script src="../shared/ns.js"></script>
+    <script src="../shared/util.js"></script>
+    <script src="../shared/defaults.js"></script>
+    <script src="../shared/lexicon.js"></script>
+    <script src="../shared/rules.js"></script>
+    <script src="../shared/store.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

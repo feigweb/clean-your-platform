@@ -1,0 +1,100 @@
+/* Placeholder bar + hide primitive. Loaded as a content script stylesheet so it
+   exists before the engine starts. Everything is namespaced under .cyp- and
+   resets inherited page styles, because host pages fight back. */
+.cyp-hidden {
+  display: none !important;
+}
+
+.cyp-bar {
+  all: initial;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 6px 8px;
+  padding: 5px 10px 5px 9px;
+  border-left: 2px solid rgba(124, 118, 105, 0.55);
+  border-radius: 0 4px 4px 0;
+  background: rgba(124, 118, 105, 0.09);
+  color: #5b564c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  white-space: normal;
+}
+
+.cyp-bar__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #3f3b33;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.cyp-bar__why {
+  min-width: 0;
+  max-width: 44%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #7c7669;
+}
+
+.cyp-bar__btn {
+  all: initial;
+  flex: 0 0 auto;
+  padding: 0 1px;
+  border: 0;
+  background: none;
+  color: #5b564c;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: rgba(91, 86, 76, 0.45);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cyp-bar__btn:hover {
+  color: #23211d;
+  text-decoration-color: currentColor;
+}
+
+.cyp-bar__src {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #8a857a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cyp-bar {
+    border-left-color: rgba(201, 195, 182, 0.4);
+    background: rgba(201, 195, 182, 0.08);
+    color: #b8b2a5;
+  }
+  .cyp-bar__label {
+    color: #e3ded2;
+  }
+  .cyp-bar__why {
+    color: #928c7f;
+  }
+  .cyp-bar__btn {
+    color: #b8b2a5;
+    text-decoration-color: rgba(184, 178, 165, 0.5);
+  }
+  .cyp-bar__btn:hover {
+    color: #f0ece2;
+  }
+  .cyp-bar__src {
+    color: #8b8578;
+  }
+}

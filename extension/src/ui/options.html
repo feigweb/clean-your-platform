@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Clean Your Platform · 设置</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="options">
+    <div class="app">
+      <aside class="nav">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <div class="brand__name">Clean Your Platform</div>
+            <div class="brand__sub">v<span id="brandVer">0.3.0</span> · 本地规则</div>
+          </div>
+        </div>
+        <nav id="nav" class="nav__list"></nav>
+        <div class="nav-foot">
+          <div class="nav-stat"><span>今日拦截</span><b id="navDay">0</b></div>
+          <div class="nav-stat"><span>累计拦截</span><b id="navTotal">0</b></div>
+          <div class="nav-stat"><span>缓存条目</span><b id="navCache">0</b></div>
+          <div class="nav-stat"><span>今日调用</span><b id="navCalls">0</b></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="page-head">
+          <div class="page-head__text">
+            <h1 id="pageTitle">通用</h1>
+            <p class="hint" id="pageHint"></p>
+          </div>
+          <span class="save-state" id="saveState">已保存</span>
+        </header>
+        <div id="panel" class="panel"></div>
+        <footer class="page-foot">
+          <span class="hint">判定顺序：名单 → 平台标记 → 词库评分 → 模型。开关即时生效。</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden />
+
+    <script src="../shared/ns.js"></script>
+    <script src="../shared/util.js"></script>
+    <script src="../shared/defaults.js"></script>
+    <script src="../shared/lexicon.js"></script>
+    <script src="../shared/rules.js"></script>
+    <script src="../shared/store.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

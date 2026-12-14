@@ -1,0 +1,105 @@
+{
+  "manifest_version": 3,
+  "name": "Clean Your Platform — 内容净化",
+  "version": "0.3.0",
+  "description": "清理 X、B站、小红书、Reddit、YouTube、TikTok 上的广告、机器人、卖课、辱骂与键政引战。内置分层规则，可选自带 Key 的模型识别。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/ui/popup.html",
+    "default_title": "Clean Your Platform",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/ui/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://x.com/*",
+        "*://twitter.com/*",
+        "*://*.bilibili.com/*",
+        "*://*.discord.com/*",
+        "*://*.reddit.com/*",
+        "*://*.youtube.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.xiaohongshu.com/*"
+      ],
+      "js": [
+        "src/shared/ns.js",
+        "src/shared/util.js",
+        "src/shared/defaults.js",
+        "src/shared/lexicon.js",
+        "src/shared/rules.js",
+        "src/shared/store.js",
+        "src/shared/engine.js",
+        "src/sites/common.js",
+        "src/sites/x.js",
+        "src/sites/bilibili.js",
+        "src/sites/discord.js",
+        "src/sites/reddit.js",
+        "src/sites/youtube.js",
+        "src/sites/tiktok.js",
+        "src/sites/xiaohongshu.js",
+        "src/sites/generic.js",
+        "src/sites/bilibili-softad.js",
+        "src/content.js"
+      ],
+      "css": [
+        "css/base.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/sites/bilibili-page.js"
+      ],
+      "matches": [
+        "*://*.bilibili.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "open-options": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "打开设置"
+    },
+    "reveal-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "恢复本页被折叠的内容"
+    }
+  },
+  "author": "Clean Your Platform contributors"
+}
