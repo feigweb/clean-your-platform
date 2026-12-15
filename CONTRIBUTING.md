@@ -19,7 +19,7 @@
 
 ```bash
 npm ci          # 安装 linkedom（仅测试依赖）
-npm test        # 87 项：逻辑 / DOM 适配器 / 引擎端到端 / manifest
+npm test        # 89 项：逻辑 / DOM 适配器 / 引擎端到端 / manifest
 npm run check   # 只跑 manifest、文件引用、加载顺序
 npm run zip     # 产出 dist/clean-your-platform-<version>.zip
 ```

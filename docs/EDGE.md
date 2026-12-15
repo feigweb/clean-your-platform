@@ -69,7 +69,7 @@ ZIP 根目录必须是 `manifest.json`、`assets/`、`css/`、`src/`，不能多
 
 ## 6. 更新与回滚
 
-1. 改代码、跑 `npm test`（87 项）。
+1. 改代码、跑 `npm test`（89 项）。
 2. 三处版本号一起加。
 3. `npm run zip`。
 4. Partner Center → 该扩展 → **Update** → 上传新 ZIP → 提交。

@@ -292,6 +292,17 @@ test('Discord: scam message is caught by the scam lexicon', () => {
 });
 
 /* ---------------------------------------------------------------- Bilibili */
+test('Bilibili: inner video card resolves to the outer grid cell', () => {
+  const html = `<div class="container">
+    <div class="feed-card" id="feed"><div class="bili-video-card" id="inner"></div></div>
+  </div>`;
+  const { CYP, document } = boot(html, 'https://www.bilibili.com/');
+  const cfg = CYP.Engine._sites.bilibili;
+  assert.equal(typeof cfg.containerOf, 'function');
+  assert.equal(cfg.containerOf(document.getElementById('inner')), document.getElementById('feed'));
+  assert.equal(cfg.containerOf(document.getElementById('feed')), document.getElementById('feed'));
+});
+
 test('Bilibili: AI account by name list and by signature', () => {
   const html = `
   <div>

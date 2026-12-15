@@ -2,7 +2,7 @@
   "name": "clean-your-platform",
   "version": "0.3.0",
   "private": true,
-  "description": "Feed cleaner for X, Bilibili, Discord, Reddit, YouTube, TikTok — Chrome / Edge extension",
+  "description": "净流 Clean Feed — feed cleaner for X, Bilibili, Discord, Reddit, YouTube, TikTok (Chrome / Edge)",
   "scripts": {
     "test": "node tests/run.mjs && node tests/dom.mjs && node tests/engine.mjs && node tests/manifest.mjs",
     "check": "node tests/manifest.mjs",

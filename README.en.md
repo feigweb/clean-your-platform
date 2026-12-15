@@ -1,8 +1,8 @@
-# Clean Your Platform
+# Clean Feed (净流)
 
 [中文 README](README.md)
 
-A browser extension that cleans up social feeds **you** choose: ads, bots, course-selling funnels, rage-bait, NSFW text, and AI-mass-produced posts. A layered local rule engine decides first; an optional model pass (bring your own key) only handles the ambiguous items.
+Clean Feed (净流) is a browser extension that cleans up social feeds **you** choose: ads, bots, course-selling funnels, rage-bait, NSFW text, and AI-mass-produced posts. A layered local rule engine decides first; an optional model pass (bring your own key) only handles the ambiguous items.
 
 [GitHub](https://github.com/feigweb/clean-your-platform) · Chrome / Edge (Manifest V3) · no build step · no telemetry · MIT
 
@@ -36,7 +36,7 @@ Chrome / Edge: `chrome://extensions` → enable Developer mode → **Load unpack
 Node ≥ 20.11. No bundler: scripts are IIFEs attached to `globalThis.CYP`, declared in manifest order so the same files run as content scripts and a classic service worker.
 
 ```bash
-npm test        # 87 checks: logic, DOM adapters, engine end-to-end, manifest
+npm test        # 89 checks: logic, DOM adapters, engine end-to-end, manifest
 npm run check   # manifest / file references / load order only
 npm run icons   # regenerate PNG icons (needs Python 3 + Pillow)
 ```

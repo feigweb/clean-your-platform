@@ -113,9 +113,16 @@
     var target = containerOf(st, el);
     if (!target || target.dataset.cypHidden) return;
     target.dataset.cypHidden = verdict.category || 'block';
-    target.classList.add('cyp-hidden');
-    if (st.profile.placeholder && st.profile.hideMode !== 'strip') {
-      insertBar(st, target, rec, verdict, source);
+    var showBar = st.profile.placeholder && st.profile.hideMode !== 'strip';
+    if (showBar && canHoldInPlace(target)) {
+      target.dataset.cypMode = 'inplace';
+      target.classList.add('cyp-holding');
+      target.__cypBlock = { rec: rec, verdict: verdict, source: source };
+      insertBar(st, target, rec, verdict, source, true);
+    } else {
+      target.dataset.cypMode = 'sibling';
+      target.classList.add('cyp-hidden');
+      if (showBar) insertBar(st, target, rec, verdict, source, false);
     }
     var entry = st.seen.get(el);
     if (entry) entry.state = 'blocked';
@@ -163,6 +170,20 @@
     }, 400);
   }
 
+  /* Custom elements can render through shadow DOM, where hiding light-DOM
+     children would not hide the content; <p> cannot legally contain our block
+     bar. Both fall back to a sibling bar over the hidden element. Everything
+     else becomes an in-place holder so the bar occupies the item's own box
+     (X's absolute timeline cells, B站's grid cards, normal flow alike). */
+  function canHoldInPlace(el) {
+    if (!el || !el.tagName) return false;
+    var tag = String(el.tagName).toLowerCase();
+    if (tag === 'p') return false;
+    if (tag.indexOf('-') !== -1) return false;
+    if (el.shadowRoot) return false;
+    return true;
+  }
+
   function containerOf(st, el) {
     var adapter = st.adapter;
     if (typeof adapter.containerOf === 'function') {
@@ -182,7 +203,7 @@
   }
 
   /* ------------------------------------------------------------- placeholder */
-  function insertBar(st, target, rec, verdict, source) {
+  function insertBar(st, target, rec, verdict, source, inPlace) {
     var bar = document.createElement('div');
     bar.className = 'cyp-bar';
     var catLabel = (LEX.reasons && LEX.reasons[verdict.category]) || titleCase(verdict.category);
@@ -195,6 +216,7 @@
     if (!detail && verdict.reasons && verdict.reasons[0] && verdict.reasons[0].label) {
       detail = verdict.reasons[0].label;
     }
+    if (detail && U.compact(detail) === U.compact(catLabel)) detail = '';
 
     var label = document.createElement('span');
     label.className = 'cyp-bar__label';
@@ -209,12 +231,15 @@
       bar.appendChild(why);
     }
 
+    var actions = document.createElement('span');
+    actions.className = 'cyp-bar__actions';
+
     var showBtn = document.createElement('button');
     showBtn.type = 'button';
     showBtn.className = 'cyp-bar__btn';
     showBtn.dataset.cypAct = 'show';
     showBtn.textContent = '显示';
-    bar.appendChild(showBtn);
+    actions.appendChild(showBtn);
 
     var author = rec.author || (rec.handle || '').replace(/^@/, '');
     if (author) {
@@ -223,7 +248,7 @@
       blockBtn.className = 'cyp-bar__btn';
       blockBtn.dataset.cypAct = 'block-author';
       blockBtn.textContent = '屏蔽作者';
-      bar.appendChild(blockBtn);
+      actions.appendChild(blockBtn);
     }
 
     if (source === 'llm') {
@@ -231,8 +256,10 @@
       tag.className = 'cyp-bar__src';
       tag.textContent = '模型';
       tag.title = '由模型判定';
-      bar.appendChild(tag);
+      actions.appendChild(tag);
     }
+
+    bar.appendChild(actions);
 
     bar.addEventListener('mousedown', function (e) { e.stopPropagation(); }, true);
     bar.addEventListener('click', function (e) {
@@ -243,15 +270,37 @@
       else if (act === 'block-author') blockAuthor(st, rec);
     }, true);
 
-    if (target.parentNode) target.parentNode.insertBefore(bar, target);
-    else target.insertAdjacentElement('beforebegin', bar);
+    if (inPlace) {
+      target.appendChild(bar);
+    } else if (target.parentNode) {
+      target.parentNode.insertBefore(bar, target);
+    } else {
+      target.insertAdjacentElement('beforebegin', bar);
+    }
+  }
+
+  function dropBar(target) {
+    var prev = target.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains('cyp-bar')) prev.remove();
+    var child = target.firstElementChild;
+    while (child) {
+      var next = child.nextElementSibling;
+      if (child.classList && child.classList.contains('cyp-bar')) child.remove();
+      child = next;
+    }
+  }
+
+  function clearBlockMark(target) {
+    delete target.dataset.cypHidden;
+    delete target.dataset.cypMode;
+    target.classList.remove('cyp-hidden');
+    target.classList.remove('cyp-holding');
+    target.__cypBlock = null;
+    dropBar(target);
   }
 
   function reveal(st, target, rec, verdict) {
-    delete target.dataset.cypHidden;
-    target.classList.remove('cyp-hidden');
-    var bar = target.previousElementSibling;
-    if (bar && bar.classList && bar.classList.contains('cyp-bar')) bar.remove();
+    clearBlockMark(target);
     var author = rec.author || (rec.handle || '').replace(/^@/, '');
     U.sendMessage({
       type: 'cyp:feedback',
@@ -512,6 +561,28 @@
         }
       }
     }
+    scheduleHolderRepair(st);
+  }
+
+  /* React/Vue can re-render a holder and drop our bar. Put it back without
+     touching the host's children. */
+  var repairTimer = null;
+  function scheduleHolderRepair(st) {
+    if (repairTimer) return;
+    repairTimer = setTimeout(function () {
+      repairTimer = null;
+      var holders = document.querySelectorAll('.cyp-holding, [data-cyp-mode="inplace"]');
+      for (var i = 0; i < holders.length; i++) {
+        var holder = holders[i];
+        var info = holder.__cypBlock;
+        if (!info || !holder.isConnected) continue;
+        var hasBar = false;
+        for (var child = holder.firstElementChild; child; child = child.nextElementSibling) {
+          if (child.classList && child.classList.contains('cyp-bar')) { hasBar = true; break; }
+        }
+        if (!hasBar) insertBar(st, holder, info.rec, info.verdict, info.source, true);
+      }
+    }, 120);
   }
 
   function retryLoop(st) {
@@ -562,8 +633,7 @@
     st.llmDeferred.clear();
     document.querySelectorAll('.cyp-bar').forEach(function (b) { b.remove(); });
     document.querySelectorAll('[data-cyp-hidden]').forEach(function (el) {
-      delete el.dataset.cypHidden;
-      el.classList.remove('cyp-hidden');
+      clearBlockMark(el);
     });
     st.hiddenCount = 0;
     flushLog(st);
@@ -680,8 +750,7 @@
       if (!st) return false;
       document.querySelectorAll('.cyp-bar').forEach(function (b) { b.remove(); });
       document.querySelectorAll('[data-cyp-hidden]').forEach(function (el) {
-        delete el.dataset.cypHidden;
-        el.classList.remove('cyp-hidden');
+        clearBlockMark(el);
       });
       st.hiddenCount = 0;
       st.blocksByCategory = {};

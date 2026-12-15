@@ -14,17 +14,17 @@
 | Git 仓库 | 已初始化 `main` 分支；`.gitignore` 覆盖依赖、构建产物、环境变量与 OS 垃圾 |
 | 文本规范 | `.gitattributes`（LF、二进制标记）+ `.editorconfig` |
 | 生成物 | `build/`、`dist/`、`node_modules/` 不入库，由脚本重建 |
-| CI | GitHub Actions：Node 20 / 22 跑 87 项测试 + 打包，产物上传 artifact |
+| CI | GitHub Actions：Node 20 / 22 跑 89 项测试 + 打包，产物上传 artifact |
 | 协作文档 | [CONTRIBUTING](../CONTRIBUTING.md)、[SECURITY](../SECURITY.md)、[CODE_OF_CONDUCT](../CODE_OF_CONDUCT.md)、[CHANGELOG](../CHANGELOG.md) |
 | 社区模板 | issue 表单（Bug / 功能）、PR 模板、Dependabot |
 | README | 中英摘要、安装、能力矩阵、隐私、已知限制、参与与许可 |
 | 元数据 | `package.json` 补 license / engines / keywords；manifest 补 author |
-| 代码卫生 | 无硬编码 Key、无个人绝对路径、无 TODO/FIXME；测试 87 项 |
+| 代码卫生 | 无硬编码 Key、无个人绝对路径、无 TODO/FIXME；测试 89 项 |
 
 ## 发布前需要人工确认
 
 1. **仓库地址**：已发布到 <https://github.com/feigweb/clean-your-platform>，README 与 `package.json` 已指向该地址；fork 后替换成自己的 URL。
-2. **版权署名**：`LICENSE` 现在写的是 "Clean Your Platform contributors"；要署个人或组织名就改这一行，并同步 manifest 的 `author`。
+2. **版权署名**：`LICENSE` 现在写的是 "Clean Feed contributors"；要署个人或组织名就改这一行，并同步 manifest 的 `author`。
 3. **平台商标**：X / Bilibili / Discord / Reddit / YouTube / TikTok / 小红书只用于说明兼容性，不暗示官方关系；商店名称与描述避免让人误以为是官方客户端。
 4. **GitHub 设置**：填 description 与 topics（`browser-extension`、`content-filter`、`adblock`、`byok`）；开启 **Private vulnerability reporting**；给 `main` 加分支保护；Actions 权限保持只读。
 5. **Release**：打 `v0.3.0` tag，附 CHANGELOG 段落与 CI 产出的 `dist/*.zip`；Chrome 商店需要的截图在 `docs/shots/`。

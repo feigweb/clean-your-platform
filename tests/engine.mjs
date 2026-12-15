@@ -31,14 +31,14 @@ const FILES = [
 
 const HTML = `<!doctype html><html><body>
 <main>
-  <div data-testid="cellInnerDiv" id="cell-ad">
+  <div data-testid="cellInnerDiv" id="cell-ad" style="position:absolute;transform:translateY(0px)">
     <article data-testid="tweet">
       <div data-testid="User-Name"><span>Big Brand</span><span>@bigbrand</span></div>
       <span>Promoted</span>
       <div data-testid="tweetText">Try our oat milk</div>
     </article>
   </div>
-  <div data-testid="cellInnerDiv" id="cell-spam">
+  <div data-testid="cellInnerDiv" id="cell-spam" style="position:absolute;transform:translateY(420px)">
     <article data-testid="tweet">
       <div data-testid="User-Name"><span>Money Guy</span><span>@money</span></div>
       <div data-testid="tweetText">加我微信 日入过万 名额有限</div>
@@ -79,13 +79,13 @@ function makeStorage() {
   };
 }
 
-function boot() {
-  const { document, window } = parseHTML(HTML);
+function boot(html, url) {
+  const { document, window } = parseHTML(html || HTML);
   const sandbox = {
     document,
     window,
     chrome: makeStorage(),
-    location: new URL('https://x.com/home'),
+    location: new URL(url || 'https://x.com/home'),
     console,
     URL,
     Math,
@@ -166,21 +166,24 @@ test('engine starts and scans the initial DOM', () => {
   assert.ok(state.tracked.size >= 3, `expected 3 tracked items, got ${state.tracked.size}`);
 });
 
-test('ad cell and spam cell are hidden, clean cell is not', () => {
+test('ad cell and spam cell become in-place holders, clean cell is not', () => {
   const ad = document.getElementById('cell-ad');
   const spam = document.getElementById('cell-spam');
   const clean = document.getElementById('cell-clean');
-  assert.equal(ad.classList.contains('cyp-hidden'), true, 'ad should hide');
-  assert.equal(spam.classList.contains('cyp-hidden'), true, 'spam should hide');
-  assert.equal(clean.classList.contains('cyp-hidden'), false, 'clean tweet must stay');
+  assert.equal(ad.classList.contains('cyp-holding'), true, 'absolute ad cell holds the bar');
+  assert.equal(spam.classList.contains('cyp-holding'), true, 'absolute spam cell holds the bar');
+  assert.equal(ad.classList.contains('cyp-hidden'), false, 'holder must keep its layout slot');
+  assert.equal(clean.classList.contains('cyp-holding'), false, 'clean tweet must stay');
   assert.equal(hidden.length, 2);
 });
 
-test('each hidden cell gets exactly one placeholder bar with actions', () => {
+test('each hidden cell gets exactly one in-place bar with wrapped actions', () => {
   assert.equal(bars.length, 2, `expected 2 bars, got ${bars.length}`);
   const bar = bars[0];
   assert.match(bar.textContent, /已净化/);
-  const acts = [...bar.querySelectorAll('button')].map((b) => b.dataset.cypAct);
+  assert.equal(bar.parentElement.id, 'cell-ad', 'bar lives inside the blocked cell');
+  assert.ok(bar.querySelector('.cyp-bar__actions'), 'actions group exists for wrapping');
+  const acts = [...bar.querySelectorAll('.cyp-bar__actions button')].map((b) => b.dataset.cypAct);
   assert.deepEqual(acts, ['show', 'block-author']);
 });
 
@@ -193,6 +196,8 @@ test('counters and category breakdown are recorded', () => {
 test('revealAll restores everything and clears the counters', () => {
   CYP.Engine.revealAll();
   assert.equal(document.querySelectorAll('[data-cyp-hidden]').length, 0);
+  assert.equal(document.querySelectorAll('.cyp-holding').length, 0);
+  assert.equal(document.querySelectorAll('.cyp-hidden').length, 0);
   assert.equal(document.querySelectorAll('.cyp-bar').length, 0);
   assert.equal(CYP.Engine.getState().hiddenCount, 0);
 });
@@ -205,6 +210,40 @@ test('re-enabling scans again because state resets on rescan', () => {
 await sleep(60);
 test('rescan re-hides the same cells', () => {
   assert.ok(document.querySelectorAll('[data-cyp-hidden]').length >= 2);
+  assert.ok(document.querySelectorAll('.cyp-holding .cyp-bar').length >= 2);
+});
+
+/* Custom elements (Reddit / YouTube web components) can render through shadow
+   DOM, so they fall back to a sibling bar over the hidden element. */
+const sibling = boot('<!doctype html><html><body><main><x-card id="sib-ad"></x-card></main></body></html>', 'https://sib.test/');
+sibling.CYP.registerSite({
+  id: 'sibtest',
+  profileId: 'x',
+  priority: 999,
+  match: (host) => host === 'sib.test',
+  itemSelectors: ['x-card'],
+  extract: () => ({
+    site: 'x',
+    kind: 'post',
+    text: '加我微信 日入过万 名额有限 加我微信',
+    author: 'Money Guy',
+    flags: {}
+  })
+});
+sibling.CYP.Engine.start(sibling.CYP.pickSite('sib.test'), sibling.CYP.migrateSettings({}));
+await sleep(400);
+
+test('custom elements use a sibling bar and keep the item hidden', () => {
+  const cell = sibling.document.getElementById('sib-ad');
+  const bar = sibling.document.querySelector('.cyp-bar');
+  assert.ok(bar, 'bar exists');
+  assert.equal(cell.classList.contains('cyp-hidden'), true);
+  assert.equal(cell.classList.contains('cyp-holding'), false);
+  assert.equal(bar.nextElementSibling, cell, 'bar sits immediately before the item');
+  assert.ok(bar.querySelector('.cyp-bar__actions'));
+  sibling.CYP.Engine.revealAll();
+  assert.equal(sibling.document.querySelectorAll('.cyp-bar').length, 0);
+  assert.equal(sibling.document.querySelectorAll('[data-cyp-hidden]').length, 0);
 });
 
 console.log('');

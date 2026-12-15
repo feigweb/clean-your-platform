@@ -1,16 +1,67 @@
 /* Placeholder bar + hide primitive. Loaded as a content script stylesheet so it
    exists before the engine starts. Everything is namespaced under .cyp- and
-   resets inherited page styles, because host pages fight back. */
-.cyp-hidden {
+   resets inherited page styles, because host pages fight back.
+
+   Two layouts are supported:
+   - .cyp-holding turns the blocked item itself into the placeholder (used for
+     regular elements, including X's absolutely positioned timeline cells and
+     B站's grid cards). The item keeps its host layout slot; only its content is
+     hidden, so the bar can never float over a neighbour.
+   - .cyp-hidden + a sibling .cyp-bar is the fallback for custom elements with
+     shadow DOM and for <p> targets. */
+.cyp-hidden,
+[data-cyp-mode="sibling"] {
+  display: none !important;
+}
+
+.cyp-holding,
+[data-cyp-mode="inplace"] {
+  display: block !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+}
+
+.cyp-holding::before,
+.cyp-holding::after,
+[data-cyp-mode="inplace"]::before,
+[data-cyp-mode="inplace"]::after {
+  display: none !important;
+}
+
+.cyp-holding > :not(.cyp-bar),
+[data-cyp-mode="inplace"] > :not(.cyp-bar) {
   display: none !important;
 }
 
 .cyp-bar {
   all: initial;
   display: flex !important;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  align-content: flex-start;
+  gap: 4px 8px;
+  align-self: start !important;
+  justify-self: stretch !important;
   box-sizing: border-box;
+  width: calc(100% - 16px) !important;
+  max-width: calc(100% - 16px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  position: static !important;
+  overflow: visible !important;
   margin: 6px 8px;
   padding: 5px 10px 5px 9px;
   border-left: 2px solid rgba(124, 118, 105, 0.55);
@@ -28,21 +79,32 @@
 }
 
 .cyp-bar__label {
+  flex: 0 0 auto;
   font-size: 11.5px;
   font-weight: 600;
   color: #3f3b33;
   white-space: nowrap;
-  flex: 0 0 auto;
 }
 
 .cyp-bar__why {
+  flex: 1 1 60px;
   min-width: 0;
-  max-width: 44%;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 11px;
   color: #7c7669;
+}
+
+.cyp-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-left: auto;
+  flex: 0 0 auto;
 }
 
 .cyp-bar__btn {
@@ -55,6 +117,7 @@
   font-family: inherit;
   font-size: 11.5px;
   line-height: 1.5;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: rgba(91, 86, 76, 0.45);
   text-underline-offset: 2px;
@@ -67,7 +130,6 @@
 }
 
 .cyp-bar__src {
-  margin-left: auto;
   flex: 0 0 auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9.5px;

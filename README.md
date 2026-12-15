@@ -1,8 +1,8 @@
-# Clean Your Platform · 内容净化
+# 净流 Clean Feed · 信息流净化
 
 > 跑在浏览器里的信息流净化扩展：本地分层规则先判，广告 / Bot / 卖课 / 引战 / NSFW 各自可关；规则拿不准的条目，才交给你自己带 Key 的模型。
 
-**EN** — A BYOK feed cleaner for X, Bilibili, Reddit, YouTube, TikTok and any site: a local layered rule engine first, an optional model pass for ambiguous items. No build step, no telemetry, MIT.
+**EN** — Clean Feed (净流) — a BYOK feed cleaner for X, Bilibili, Reddit, YouTube, TikTok and any site: a local layered rule engine first, an optional model pass for ambiguous items. No build step, no telemetry, MIT.
 
 [English](README.en.md) · [GitHub](https://github.com/feigweb/clean-your-platform) · Chrome / Edge（Manifest V3）· Node ≥ 20.11（仅测试用）
 
@@ -130,7 +130,7 @@ extension/                 # 唯一真源（Chrome 直接加载这个目录）
     ├── sites/            # common + x / bilibili(+softad+bilibili-page) / discord / reddit /
 │                     # youtube / tiktok / xiaohongshu / generic
     └── ui/               # popup + 设置页（由 defaults.js 的 schema 驱动渲染）
-tests/                     # 87 项检查：逻辑 / DOM 适配器 / 引擎端到端 / manifest 校验
+tests/                     # 89 项检查：逻辑 / DOM 适配器 / 引擎端到端 / manifest 校验
 tools/                     # 图标生成、打包
 docs/                      # 规则表、LLM 契约、界面规范、开源检查表
 docs/EDGE.md               # Edge Add-ons 上架步骤

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Clean Your Platform — 内容净化",
+  "name": "净流 Clean Feed — 信息流净化",
+  "short_name": "净流",
   "version": "0.3.0",
-  "description": "清理 X、B站、小红书、Reddit、YouTube、TikTok 信息流里的广告、机器人、卖课与引战内容。内置分层规则，可选自带 Key 的模型识别。",
+  "description": "把 X、B站、小红书、Reddit、YouTube、TikTok 信息流里的广告、机器人、卖课与引战折起来。内置分层规则，可选自带 Key 的模型识别。",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
@@ -18,7 +19,7 @@
   },
   "action": {
     "default_popup": "src/ui/popup.html",
-    "default_title": "Clean Your Platform",
+    "default_title": "净流 Clean Feed",
     "default_icon": {
       "16": "assets/icon16.png",
       "32": "assets/icon32.png",
@@ -101,5 +102,5 @@
       "description": "恢复本页被折叠的内容"
     }
   },
-  "author": "Clean Your Platform contributors"
+  "author": "Clean Feed contributors"
 }

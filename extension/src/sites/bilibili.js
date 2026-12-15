@@ -214,6 +214,13 @@
     priority: 20,
     match: function (host) { return /(^|\.)bilibili\.com$/.test(host); },
     itemSelectors: CARD_SELECTORS.concat(COMMENT_SELECTORS),
+    containerOf: function (el) {
+      if (el.matches && el.matches(COMMENT_SELECTORS.join(','))) return el;
+      // Cards are matched twice (inner video card + outer grid cell). Hide the
+      // whole cell so the bar takes its place and stats count once.
+      var outer = el.closest && el.closest('div.feed-card, div.bili-dyn-item, div.rank-item, div.video-item, div.video-page-card-small');
+      return outer || el;
+    },
     extract: extract,
     css: function (profile) {
       if (!profile.ads) return '';

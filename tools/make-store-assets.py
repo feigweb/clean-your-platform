@@ -72,8 +72,8 @@ def promo(logo_img: Image.Image, width: int, height: int, name: str):
     icon = logo_img.resize((icon_size, icon_size), Image.LANCZOS)
     base.paste(icon, (pad, pad))
 
-    text(d, (pad + icon_size + 12, pad + 2), "Clean Your Platform", 15 if width < 800 else 22, INK, True)
-    text(d, (pad + icon_size + 12, pad + 24 if width < 800 else pad + 34), "内容净化 · Chrome / Edge", 10 if width < 800 else 13, MUTED)
+    text(d, (pad + icon_size + 12, pad + 2), "净流 Clean Feed", 15 if width < 800 else 22, INK, True)
+    text(d, (pad + icon_size + 12, pad + 24 if width < 800 else pad + 34), "信息流净化 · Chrome / Edge", 10 if width < 800 else 13, MUTED)
 
     headline_size = 26 if width < 800 else 54
     headline_y = 104 if width < 800 else 190
@@ -103,7 +103,7 @@ def screenshot_one(logo_img: Image.Image):
     left = 72
 
     d.rectangle((left, 84, left + 34, 87), fill=MOSS)
-    text(d, (left, 100), "CLEAN YOUR PLATFORM", 12, MOSS, True)
+    text(d, (left, 100), "净流 · CLEAN FEED", 12, MOSS, True)
 
     text(d, (left, 132), "把不想看的", 52, INK, True)
     text(d, (left, 196), "折起来。", 52, INK, True)
