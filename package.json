@@ -7,7 +7,8 @@
     "test": "node tests/run.mjs && node tests/dom.mjs && node tests/engine.mjs && node tests/manifest.mjs",
     "check": "node tests/manifest.mjs",
     "icons": "python3 tools/make-icons.py",
-    "zip": "bash tools/package.sh"
+    "zip": "bash tools/package.sh",
+    "store": "python3 tools/make-store-assets.py"
   },
   "devDependencies": {
     "linkedom": "^0.18.15"

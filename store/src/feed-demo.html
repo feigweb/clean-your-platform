@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>信息流演示</title>
+    <link rel="stylesheet" href="../../extension/css/base.css" />
+    <style>
+      :root {
+        --paper: #f3f1ea;
+        --surface: #fdfcf8;
+        --surface-2: #ece8de;
+        --line: #e0dbcf;
+        --ink: #1b1a17;
+        --muted: #7c7669;
+        --accent: #3f6b4e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+      .wrap { width: 720px; margin: 40px auto; }
+      .demo-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .mark {
+        width: 22px; height: 22px; border-radius: 5px;
+        background-color: var(--accent);
+        background-image: linear-gradient(#f4f2ec,#f4f2ec),linear-gradient(#f4f2ec,#f4f2ec),linear-gradient(#f4f2ec,#f4f2ec);
+        background-repeat: no-repeat;
+        background-size: 14px 2px, 9px 2px, 5px 2px;
+        background-position: 4px 5px, 4px 10px, 4px 15px;
+      }
+      .demo-head b { font-size: 13px; font-weight: 620; }
+      .demo-head span { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+      .post { display: flex; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .avatar {
+        width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto;
+        background: var(--surface-2); color: var(--muted);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 600;
+      }
+      .body { min-width: 0; flex: 1; }
+      .who { font-size: 13px; font-weight: 600; }
+      .handle { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+      .text { margin-top: 3px; font-size: 13.5px; color: #33302b; }
+      .cyp-bar { margin: 8px 0 2px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="demo-head">
+        <i class="mark"></i>
+        <b>信息流演示</b>
+        <span>本页 3 条已折叠 · 点“显示”可恢复</span>
+      </div>
+
+      <div class="post">
+        <div class="avatar">山</div>
+        <div class="body">
+          <div class="who">山里散步 <span class="handle">@hillside</span></div>
+          <div class="text">周末去了趟山里，信号很差。回来发现攒了一堆消息，反而有点不想点开。</div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">赞</div>
+        <div class="body">
+          <div class="who">某品牌官方 <span class="handle">@brand</span></div>
+          <div class="cyp-bar">
+            <span class="cyp-bar__label">已净化 · 广告 / 推广</span>
+            <span class="cyp-bar__why">限时优惠 / 立即报名</span>
+            <button class="cyp-bar__btn" type="button">显示</button>
+            <button class="cyp-bar__btn" type="button">屏蔽作者</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">键</div>
+        <div class="body">
+          <div class="who">键盘手记 <span class="handle">@keeb</span></div>
+          <div class="text">新买的键盘到了，手感比想象中软，打字声音也小，适合办公室。</div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">课</div>
+        <div class="body">
+          <div class="who">成长训练营 <span class="handle">@course</span></div>
+          <div class="cyp-bar">
+            <span class="cyp-bar__label">已净化 · 卖课推广</span>
+            <span class="cyp-bar__why">训练营 / 私教</span>
+            <button class="cyp-bar__btn" type="button">显示</button>
+            <span class="cyp-bar__src">模型</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">咖</div>
+        <div class="body">
+          <div class="who">楼下咖啡 <span class="handle">@coffee</span></div>
+          <div class="text">今天换了浅烘的豆子，酸得有点惊喜，配可颂刚好。</div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">评</div>
+        <div class="body">
+          <div class="who">某评论区 <span class="handle">@thread</span></div>
+          <div class="cyp-bar">
+            <span class="cyp-bar__label">已净化 · 垃圾信息</span>
+            <span class="cyp-bar__why">引流 / 诈骗</span>
+            <button class="cyp-bar__btn" type="button">显示</button>
+            <button class="cyp-bar__btn" type="button">屏蔽作者</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="avatar">猫</div>
+        <div class="body">
+          <div class="who">猫在窗台 <span class="handle">@cat</span></div>
+          <div class="text">它今天终于肯从纸箱里出来了，代价是我的椅子被占。</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

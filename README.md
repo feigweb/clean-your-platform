@@ -42,6 +42,10 @@
 
 打包分发：`npm run zip` → `dist/clean-your-platform-<version>.zip`。
 
+### Edge
+
+代码与包和 Chrome 完全一致。上架材料（文案、截图、权限说明、审核备注）见 [docs/EDGE.md](docs/EDGE.md)；目前尚未提交到 Edge Add-ons。
+
 ## B站软广检测（播放页）
 
 播放页右上角会浮一个「检测广告」小按钮（可在设置里关掉）。点一下才会发请求：
@@ -129,6 +133,8 @@ extension/                 # 唯一真源（Chrome 直接加载这个目录）
 tests/                     # 87 项检查：逻辑 / DOM 适配器 / 引擎端到端 / manifest 校验
 tools/                     # 图标生成、打包
 docs/                      # 规则表、LLM 契约、界面规范、开源检查表
+docs/EDGE.md               # Edge Add-ons 上架步骤
+store/                     # Edge 商店文案、截图与素材
 .github/                   # CI、issue 模板、PR 模板
 ```
 
@@ -162,6 +168,8 @@ npm run zip          # 产出 dist/*.zip
 - 开启 LLM 后，只有被判为“模糊”的文本会发往**你自己配置的**端点；可开脱敏。
 - 不收集遥测。所有统计（拦截数、缓存条目、Token 用量）都在本机 `storage.local`。
 - 设置可导出/导入 JSON，便于备份与迁移。
+
+完整隐私政策见 [PRIVACY.md](PRIVACY.md)。
 
 ## 参与
 

@@ -29,6 +29,7 @@ Chrome / Edge: `chrome://extensions` → enable Developer mode → **Load unpack
 - Default: zero network requests. Rules run locally.
 - With the model layer on, only items the rules find ambiguous are sent — to the endpoint you configured. Handle/link redaction is available.
 - No telemetry. Caches, counters and logs live in `storage.local` and can be cleared in the options page.
+- Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Development
 

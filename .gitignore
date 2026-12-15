@@ -8,6 +8,10 @@ build/
 DerivedData/
 *.zip
 
+# Python 缓存
+__pycache__/
+*.pyc
+
 # 本地预览与临时文件
 .preview/
 *.log
